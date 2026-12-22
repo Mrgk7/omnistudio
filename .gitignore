@@ -1,0 +1,24 @@
+﻿.env
+.env.*
+firebase-config.js
+.firebase/
+.firebaserc
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.map
+*.apk
+Study_Vault/
+original study material/
+node_modules/
+dist/
+build/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

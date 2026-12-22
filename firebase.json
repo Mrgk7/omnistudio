@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "public": "public_web",
+    "ignore": [
+      "**/.*",
+      "firebase.json",
+      "firestore.rules"
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "OmniStudy Studio",
+  "short_name": "OmniStudy",
+  "start_url": "/OmniStudy_Studio_2.html",
+  "display": "standalone",
+  "background_color": "#F6F2E9",
+  "theme_color": "#F6F2E9",
+  "icons": [
+    {
+      "src": "./assets/omnistudy-icon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/omnistudy.ico",
+      "sizes": "256x256",
+      "type": "image/x-icon"
+    }
+  ]
+}

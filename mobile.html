@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="moderne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>OmniStudy Mobile • Pulse Companion</title>
+  
+  <!-- Mobile Web App Manifest & Meta -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#FAF5EB" />
+
+  <!-- Fonts: Plus Jakarta Sans & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root, [data-theme="moderne"] {
+      color-scheme: light;
+      --bg-app: #FAF5EB;              /* Warm Cream Parchment (Easy on Eyes) */
+      --surface-card: #FFFFFF;
+      --surface-subtle: #F3ECE0;
+      --surface-hover: #E8DDCB;
+      --border-main: #1E293B;
+      --border-subtle: #D8CDBC;
+      --ink-main: #1E293B;
+      --ink-muted: #64748B;
+      --accent-primary: #1B365D;      /* Deep Navy */
+      --accent-secondary: #B3502B;    /* Warm Terracotta */
+      --accent-ochre: #E9CD92;
+      --accent-emerald: #10B981;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    [data-theme="night"] {
+      color-scheme: dark;
+      --bg-app: #0B0F19;              /* OLED Midnight */
+      --surface-card: #151D2F;
+      --surface-subtle: #1E293B;
+      --surface-hover: #2E3E5B;
+      --border-main: #334155;
+      --border-subtle: #1E293B;
+      --ink-main: #F1F5F9;
+      --ink-muted: #94A3B8;
+      --accent-primary: #38BDF8;
+      --accent-secondary: #F43F5E;
+      --accent-ochre: #FBBF24;
+      --accent-emerald: #34D399;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 4px 16px rgba(0,0,0,0.4);
+    }
+
+    [data-theme="matcha"] {
+      --bg-app: #F5F2EB;
+      --surface-card: #FCFAF6;
+      --surface-subtle: #E8E3D7;
+      --surface-hover: #DCD5C5;
+      --border-main: #2D4A3E;
+      --border-subtle: #B8C5BD;
+      --ink-main: #2D4A3E;
+      --ink-muted: #5B7568;
+      --accent-primary: #2D4A3E;
+      --accent-secondary: #C86D51;
+      --accent-ochre: #D4A373;
+      --accent-emerald: #406343;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 2px 10px rgba(45,74,62,0.06);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-app);
+      color: var(--ink-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       MOBILE TOP NAVIGATION (PULSE STYLE: CLEAN & EYE-FRIENDLY)
+       ========================================================================== */
+    .mobile-header {
+      padding: 10px 14px 6px 14px;
+      background: var(--surface-card);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-card);
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ink-main);
+    }
+
+    .brand-icon-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .connection-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      animation: pulseAnim 1.4s infinite;
+    }
+
+    @keyframes pulseAnim {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.4; }
+    }
+
+    .theme-toggle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-subtle);
+      color: var(--ink-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Subject Picker Trigger Button */
+    .subject-select-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    /* Week Horizontal Snap Carousel */
+    .week-carousel {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .week-carousel::-webkit-scrollbar { display: none; }
+
+    .week-chip {
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .week-chip.active {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    /* ==========================================================================
+       MAIN READING VIEWPORT (FULL-WIDTH STUDY WEBSITE)
+       ========================================================================== */
+    .mobile-main-viewport {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-app);
+    }
+
+    .mobile-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #FFFFFF;
+    }
+
+    .empty-state-card {
+      position: absolute;
+      inset: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: var(--surface-card);
+      border: 2px dashed var(--border-subtle);
+      border-radius: 16px;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       FLOATING RIGHT-SIDE ARROW POP-UP DOCK BUTTON (‹)
+       ========================================================================== */
+    .mobile-arrow-dock-btn {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 60px;
+      border-radius: 20px 0 0 20px;
+      background: var(--surface-card);
+      color: var(--accent-secondary);
+      border: 1.5px solid var(--border-main);
+      border-right: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 500;
+      box-shadow: -4px 4px 16px rgba(0,0,0,0.15);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mobile-arrow-dock-btn:active {
+      transform: translateY(-50%) scale(0.92);
+    }
+
+    .mobile-arrow-dock-btn i {
+      width: 22px;
+      height: 22px;
+      animation: nudgeLeft 2s infinite;
+    }
+
+    @keyframes nudgeLeft {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-3px); }
+    }
+
+    /* Notification dot on arrow button */
+    .arrow-dock-badge {
+      position: absolute;
+      top: 10px;
+      left: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-secondary);
+    }
+
+    /* ==========================================================================
+       SLIDE-OVER POP-UP DRAWER FROM RIGHT
+       ========================================================================== */
+    .mobile-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .mobile-drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-slide-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 88vw;
+      max-width: 440px;
+      background: var(--surface-card);
+      border-left: 2px solid var(--border-main);
+      z-index: 1100;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 28px rgba(0,0,0,0.25);
+    }
+
+    .mobile-drawer-overlay.open .mobile-slide-drawer {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 14px 16px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      color: var(--ink-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Drawer Sub-Tabs (Audio, Cards, Decks, Notes) */
+    .drawer-tabs-row {
+      display: flex;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 3px;
+    }
+
+    .drawer-tab-btn {
+      flex: 1;
+      padding: 7px 4px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .drawer-tab-btn.active {
+      background: var(--surface-card);
+      color: var(--ink-main);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .drawer-tab-btn i { width: 14px; height: 14px; }
+
+    .drawer-tab-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* ==========================================================================
+       TAB 1: AUDIO PLAYER & TRANSCRIPT (READING & LISTENING)
+       ========================================================================== */
+    .audio-card-mobile {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .audio-mobile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .audio-mobile-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--ink-main);
+    }
+
+    .audio-player-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-subtle);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .audio-play-round-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .audio-mobile-scrubber {
+      flex: 1;
+      accent-color: var(--accent-secondary);
+      height: 6px;
+    }
+
+    /* Mobile Transcript Box */
+    .transcript-box-mobile {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: var(--ink-main);
+      max-height: 180px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      user-select: text;
+    }
+
+    /* ==========================================================================
+       TAB 2: TOUCH 3D FLASHCARDS
+       ========================================================================== */
+    .flashcard-mobile-stage {
+      perspective: 1000px;
+      width: 100%;
+      height: 280px;
+      cursor: pointer;
+    }
+
+    .flashcard-mobile-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(0.2, 0.85, 0.4, 1.2);
+    }
+
+    .flashcard-mobile-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-mobile-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      border: 2px solid var(--border-main);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .flashcard-mobile-face.front {
+      background: var(--surface-card);
+    }
+
+    .flashcard-mobile-face.back {
+      background: var(--surface-subtle);
+      transform: rotateY(180deg);
+      border-color: var(--accent-secondary);
+    }
+
+    /* ==========================================================================
+       TAB 3: SLIDE DECKS & INFOGRAPHICS (READ-ONLY)
+       ========================================================================== */
+    .mobile-asset-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .mobile-asset-img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      background: var(--surface-subtle);
+    }
+
+    .mobile-asset-info {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       TAB 4: TABLET NOTES (READ-ONLY VIEWER)
+       ========================================================================== */
+    .notes-readonly-banner {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-subtle);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notes-page-img-preview {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* Subject Bottom Sheet Picker */
+    .subject-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+    }
+    .subject-sheet-backdrop.open { display: flex; }
+
+    .subject-sheet-content {
+      width: 100%;
+      max-height: 70vh;
+      background: var(--surface-card);
+      border-radius: 20px 20px 0 0;
+      border-top: 2px solid var(--border-main);
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .subject-item-btn {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      cursor: pointer;
+    }
+    .subject-item-btn.active {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. MOBILE TOP APP BAR (PULSE STYLE: CLEAN & EYE-FRIENDLY)
+       ========================================================================= -->
+  <header class="mobile-header">
+    <div class="header-top-row">
+      <div class="brand-pill">
+        <div class="brand-icon-box">
+          <i data-lucide="layers" style="width:16px; height:16px;"></i>
+        </div>
+        <span>OmniStudy</span>
+      </div>
+
+      <!-- Network Remote Connection Indicator -->
+      <div class="connection-badge" id="netStatusBadge" title="Connected to PC via Wi-Fi">
+        <span class="pulse-dot"></span>
+        <span id="netStatusText">Wi-Fi Synced</span>
+      </div>
+
+      <!-- Theme Switcher -->
+      <button type="button" class="theme-toggle-btn" onclick="cycleTheme()" title="Switch Day / Night / Sepia Theme">
+        <i data-lucide="moon" id="themeIcon" style="width:16px; height:16px;"></i>
+      </button>
+    </div>
+
+    <!-- Active Subject Selector Pill (Tap to open bottom sheet) -->
+    <div class="subject-select-trigger" onclick="openSubjectSheet()">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+        <span id="subIcon">⚙️</span>
+        <span id="subName" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Production &amp; Operations Management</span>
+      </div>
+      <i data-lucide="chevron-down" style="width:16px; height:16px; flex-shrink:0;"></i>
+    </div>
+
+    <!-- Horizontal Snap-Scrolling Week Carousel (Weeks 1 to 14) -->
+    <div class="week-carousel" id="weekCarousel">
+      <!-- Generated dynamically by JS -->
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. MAIN READING VIEWPORT (FULL-WIDTH STUDY WEBSITE)
+       ========================================================================= -->
+  <main class="mobile-main-viewport">
+    <iframe id="mobileStudyFrame" class="mobile-iframe" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" title="Study Website"></iframe>
+    
+    <div class="empty-state-card" id="mobileEmptyState" style="display:none;">
+      <i data-lucide="book-open" style="width:40px; height:40px; color:var(--accent-secondary);"></i>
+      <h3 id="emptyTitle">Week 1 Guide</h3>
+      <p style="font-size:0.8rem; color:var(--ink-muted);" id="emptyDesc">
+        Study guide is loading from your PC or offline cache...
+      </p>
+      <button type="button" style="padding:8px 16px; border-radius:9999px; border:none; background:var(--accent-primary); color:#FFF; font-weight:700; font-size:0.8rem;" onclick="retryLoadActiveWeek()">
+        Refresh Content
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       3. FLOATING RIGHT-SIDE ARROW POP-UP DOCK BUTTON (‹)
+       ========================================================================= -->
+  <button type="button" class="mobile-arrow-dock-btn" onclick="toggleMobileDrawer()" title="Tap to open Voice, Flashcards, and Slide Decks">
+    <span class="arrow-dock-badge"></span>
+    <i data-lucide="chevron-left"></i>
+  </button>
+
+  <!-- =========================================================================
+       4. SLIDE-OVER POP-UP DRAWER FROM RIGHT (UNEDITABLE STUDY RESOURCES)
+       ========================================================================= -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay" onclick="closeMobileDrawer()">
+    <div class="mobile-slide-drawer" onclick="event.stopPropagation()">
+      
+      <!-- Drawer Header -->
+      <div class="drawer-header">
+        <div class="drawer-title-wrap">
+          <i data-lucide="sparkles" style="width:18px; height:18px; color:var(--accent-secondary);"></i>
+          <span style="font-family:'Poppins',sans-serif; font-weight:700; font-size:0.92rem;" id="drawerContextTitle">Study Companion • W1</span>
+        </div>
+        <button type="button" class="drawer-close-btn" onclick="closeMobileDrawer()">
+          <i data-lucide="x" style="width:16px; height:16px;"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Tabs: Audio | Flashcards | Decks | Notes (Read-Only) -->
+      <div class="drawer-tabs-row">
+        <button type="button" class="drawer-tab-btn active" id="tabMobileAudio" onclick="switchDrawerTab('audio')">
+          <i data-lucide="mic"></i> <span>Audio &amp; Text</span>
+        </button>
+        <button type="button" class="drawer-tab-btn" id="tabMobileCards" onclick="switchDrawerTab('cards')">
+          <i data-lucide="layers"></i> <span>Cards (<span id="cardsCountMobile">50</span>)</span>
+        </button>
+        <button type="button" class="drawer-tab-btn" id="tabMobileDecks" onclick="switchDrawerTab('decks')">
+          <i data-lucide="presentation"></i> <span>Slides</span>
+        </button>
+        <button type="button" class="drawer-tab-btn" id="tabMobileNotes" onclick="switchDrawerTab('notes')">
+          <i data-lucide="file-text"></i> <span>Notes (View)</span>
+        </button>
+      </div>
+
+      <!-- Drawer Content: Tab 1 - Audio & Transcript -->
+      <div class="drawer-tab-content" id="contentMobileAudio">
+        <div style="font-size:0.75rem; color:var(--ink-muted);">
+          🎧 <strong>Listening &amp; Seeing:</strong> Play voice notes and read the full synchronized transcript side-by-side.
+        </div>
+        <div id="mobileAudioListContainer" style="display:flex; flex-direction:column; gap:10px;">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Drawer Content: Tab 2 - Touch 3D Flashcards -->
+      <div class="drawer-tab-content" id="contentMobileCards" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--ink-muted);">
+          <span id="mobileCardCounter">Card 1 of 50</span>
+          <button type="button" style="border:none; background:transparent; color:var(--accent-primary); font-weight:700; cursor:pointer;" onclick="shuffleMobileCards()">
+            🔀 Shuffle
+          </button>
+        </div>
+
+        <!-- 3D Card Stage -->
+        <div class="flashcard-mobile-stage" onclick="flipMobileCard()">
+          <div class="flashcard-mobile-card" id="mobile3DCard">
+            <!-- Front -->
+            <div class="flashcard-mobile-face front">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; font-weight:700; color:var(--accent-secondary);">QUESTION</span>
+                <span id="mobileCardNumTag" style="font-size:0.7rem; color:var(--ink-muted);">#1</span>
+              </div>
+              <div style="flex:1; display:flex; align-items:center; justify-content:center; text-align:center; font-size:0.95rem; font-weight:600; padding:10px 0;" id="mobileCardFrontText">
+                Loading cards...
+              </div>
+              <div style="font-size:0.7rem; color:var(--ink-muted); text-align:center;">
+                👆 Tap card to flip and see answer
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="flashcard-mobile-face back">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; font-weight:700; color:var(--accent-emerald);">ANSWER</span>
+                <span id="mobileCardNumTagBack" style="font-size:0.7rem; color:var(--ink-muted);">#1</span>
+              </div>
+              <div style="flex:1; display:flex; align-items:flex-start; font-size:0.86rem; line-height:1.55; padding:8px 0; overflow-y:auto;" id="mobileCardBackText">
+                Answer will appear here.
+              </div>
+              <div style="font-size:0.7rem; color:var(--ink-muted); text-align:center;">
+                🔄 Tap to flip back
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Touch Controls -->
+        <div style="display:flex; justify-content:space-between; gap:8px;">
+          <button type="button" style="flex:1; padding:10px; border-radius:10px; border:1px solid var(--border-subtle); background:var(--surface-subtle); font-weight:700; font-size:0.8rem;" onclick="prevMobileCard()">
+            ‹ Prev
+          </button>
+          <button type="button" style="flex:1; padding:10px; border-radius:10px; border:none; background:var(--accent-emerald); color:#FFF; font-weight:700; font-size:0.8rem;" onclick="nextMobileCard()">
+            Next ›
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer Content: Tab 3 - Slide Decks (PDF) & Infographics (PNG) -->
+      <div class="drawer-tab-content" id="contentMobileDecks" style="display:none;">
+        <div style="font-size:0.75rem; color:var(--ink-muted);">
+          📑 Slide presentations and visual infographics for this week:
+        </div>
+        <div id="mobileAssetsContainer" style="display:flex; flex-direction:column; gap:12px;">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Drawer Content: Tab 4 - Handwritten Tablet Notes (Read-Only) -->
+      <div class="drawer-tab-content" id="contentMobileNotes" style="display:none;">
+        <div class="notes-readonly-banner">
+          <i data-lucide="lock" style="width:14px; height:14px;"></i>
+          <span>Read-Only Mode: Tablet notes from your PC are safely displayed here for review.</span>
+        </div>
+        <div id="mobileNotesContainer" style="display:flex; flex-direction:column; gap:12px;">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       5. BOTTOM SHEET: SUBJECT SELECTOR MODAL
+       ========================================================================= -->
+  <div class="subject-sheet-backdrop" id="subjectSheet" onclick="closeSubjectSheet()">
+    <div class="subject-sheet-content" onclick="event.stopPropagation()">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <span style="font-family:'Poppins',sans-serif; font-weight:700; font-size:1rem;">Select Subject</span>
+        <button type="button" style="border:none; background:transparent; cursor:pointer;" onclick="closeSubjectSheet()">
+          <i data-lucide="x" style="width:18px; height:18px;"></i>
+        </button>
+      </div>
+      <div id="subjectListSheet" style="display:flex; flex-direction:column; gap:6px;">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION ENGINE JAVASCRIPT
+       ========================================================================= -->
+  <script>
+    const PC_HOST = "localhost:8099";
+
+    const SUBJECTS = [
+      { id: "sub_pom", name: "Production & Operations Management", code: "DBB3111", icon: "⚙️" },
+      { id: "sub_entrepreneurship", name: "Entrepreneurship Development", code: "DBB3114", icon: "💡" },
+      { id: "sub_sbm", name: "Small Business Management", code: "DBB3115", icon: "🏪" },
+      { id: "sub_consumer_behaviour", name: "Consumer Behaviour", code: "DBB3112", icon: "🛒" },
+      { id: "sub_ecommerce", name: "E-Commerce & Digital Business", code: "DBB3113", icon: "🌐" },
+      { id: "sub_business_strategy", name: "Business Strategy", code: "DBB2201", icon: "🎯" }
+    ];
+
+    let currentSubjectId = "sub_pom";
+    let currentWeekNum = 1;
+    let currentTheme = "moderne";
+    let mobileAudioPlayer = null;
+    let activeMobileAudioId = null;
+
+    let mobileCardsList = [];
+    let mobileCardIdx = 0;
+    let isMobileFlipped = false;
+
+    async function initMobileApp() {
+      renderWeekCarousel();
+      renderSubjectSheetList();
+      checkConnectionStatus();
+
+      // Load active week
+      await selectMobileWeek(currentSubjectId, currentWeekNum);
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function checkConnectionStatus() {
+      const badge = document.getElementById("netStatusBadge");
+      const text = document.getElementById("netStatusText");
+      
+      // Ping local PC server
+      fetch("/OmniStudy_Hub_Studio.html", { method: "HEAD", cache: "no-store" })
+        .then(() => {
+          text.textContent = "Wi-Fi Synced";
+          badge.style.color = "var(--accent-emerald)";
+          badge.style.borderColor = "rgba(16, 185, 129, 0.4)";
+        })
+        .catch(() => {
+          text.textContent = "Offline (Cache)";
+          badge.style.color = "var(--accent-ochre)";
+          badge.style.borderColor = "rgba(233, 205, 146, 0.4)";
+        });
+    }
+
+    /* Week Carousel */
+    function renderWeekCarousel() {
+      const carousel = document.getElementById("weekCarousel");
+      let html = "";
+      for (let i = 1; i <= 14; i++) {
+        const isActive = i === currentWeekNum;
+        html += `<button type="button" class="week-chip ${isActive ? 'active' : ''}" onclick="selectMobileWeek('${currentSubjectId}', ${i})">W${i}</button>`;
+      }
+      carousel.innerHTML = html;
+    }
+
+    async function selectMobileWeek(subId, weekNum) {
+      currentSubjectId = subId;
+      currentWeekNum = weekNum;
+
+      const sub = SUBJECTS.find(s => s.id === subId);
+      document.getElementById("subIcon").textContent = sub.icon;
+      document.getElementById("subName").textContent = sub.name;
+      document.getElementById("drawerContextTitle").textContent = `${sub.code} • Week ${weekNum}`;
+
+      renderWeekCarousel();
+
+      // Update study website iframe
+      const frame = document.getElementById("mobileStudyFrame");
+      const emptyState = document.getElementById("mobileEmptyState");
+
+      let targetUrl = "";
+      if (subId === "sub_pom" && weekNum === 1) {
+        targetUrl = "New folder/Week_1_Production_Management_Study_Hub.html";
+      } else if (subId === "sub_pom" && weekNum === 2) {
+        targetUrl = "New folder/Week_2_Operations_Management_Interactive_Master_Hub.html";
+      } else if (subId === "sub_pom" && weekNum === 3) {
+        targetUrl = "New folder/Week_3_Operations_Strategy_Interactive_Master_Hub.html";
+      }
+
+      if (targetUrl) {
+        frame.style.display = "block";
+        emptyState.style.display = "none";
+        frame.src = targetUrl;
+      } else {
+        frame.style.display = "none";
+        emptyState.style.display = "flex";
+        document.getElementById("emptyTitle").textContent = `${sub.name} (Week ${weekNum})`;
+        document.getElementById("emptyDesc").textContent = "Add the custom website for this week on your PC to study it here!";
+      }
+
+      // Load resources for drawer
+      loadMobileAudioNotes();
+      loadMobileFlashcards();
+      loadMobileSlideDecks();
+      loadMobileNotesPages();
+    }
+
+    function retryLoadActiveWeek() {
+      selectMobileWeek(currentSubjectId, currentWeekNum);
+    }
+
+    /* Drawer Controls */
+    function toggleMobileDrawer() {
+      document.getElementById("mobileDrawerOverlay").classList.toggle("open");
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById("mobileDrawerOverlay").classList.remove("open");
+      if (mobileAudioPlayer) {
+        mobileAudioPlayer.pause();
+      }
+    }
+
+    function switchDrawerTab(tab) {
+      ['audio', 'cards', 'decks', 'notes'].forEach(t => {
+        const btn = document.getElementById("tabMobile" + t.charAt(0).toUpperCase() + t.slice(1));
+        const content = document.getElementById("contentMobile" + t.charAt(0).toUpperCase() + t.slice(1));
+        if (btn) btn.classList.remove("active");
+        if (content) content.style.display = "none";
+      });
+
+      const activeBtn = document.getElementById("tabMobile" + tab.charAt(0).toUpperCase() + tab.slice(1));
+      const activeContent = document.getElementById("contentMobile" + tab.charAt(0).toUpperCase() + tab.slice(1));
+      if (activeBtn) activeBtn.classList.add("active");
+      if (activeContent) activeContent.style.display = "flex";
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* Tab 1: Audio & Transcript */
+    async function loadMobileAudioNotes() {
+      const container = document.getElementById("mobileAudioListContainer");
+      if (!container) return;
+
+      // Provide sample/saved voice notes with speech transcripts
+      const sampleNotes = [
+        {
+          id: "rec_1",
+          title: "Lecture Overview: Operations Frameworks",
+          duration: "3:42",
+          audioUrl: "",
+          transcript: "Operations Management is the systematic direction of processes that transform inputs into finished outputs. Remember the 4 Rights: Right Quality, Right Quantity, Right Time, and Right Cost. The 6 M's comprise Man, Machine, Money, Material, Method, and Market."
+        }
+      ];
+
+      let html = "";
+      sampleNotes.forEach(item => {
+        html += `
+          <div class="audio-card-mobile">
+            <div class="audio-mobile-header">
+              <span class="audio-mobile-title">${item.title}</span>
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--ink-muted);">${item.duration}</span>
+            </div>
+
+            <div class="audio-player-controls-row">
+              <button type="button" class="audio-play-round-btn" onclick="toggleMobilePlay('${item.id}')">
+                <i data-lucide="play" id="mobPlayIcon_${item.id}"></i>
+              </button>
+              <input type="range" class="audio-mobile-scrubber" value="0" min="0" max="100" />
+              <button type="button" style="padding:2px 6px; font-size:0.7rem; font-weight:700; border-radius:4px; border:1px solid var(--border-subtle); background:var(--surface-card);" onclick="cycleMobileSpeed(this)">1.0x</button>
+            </div>
+
+            <div style="font-size:0.72rem; font-weight:700; color:var(--accent-secondary); margin-top:2px;">
+              📄 VOICE TRANSCRIPT:
+            </div>
+            <div class="transcript-box-mobile">${item.transcript}</div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleMobilePlay(id) {
+      const icon = document.getElementById("mobPlayIcon_" + id);
+      if (icon) {
+        const isPlaying = icon.getAttribute("data-lucide") === "pause";
+        icon.setAttribute("data-lucide", isPlaying ? "play" : "pause");
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function cycleMobileSpeed(btn) {
+      const speeds = ["1.0x", "1.25x", "1.5x", "2.0x"];
+      const cur = btn.textContent;
+      const idx = speeds.indexOf(cur);
+      btn.textContent = speeds[(idx + 1) % speeds.length];
+    }
+
+    /* Tab 2: 3D Flashcards */
+    async function loadMobileFlashcards() {
+      // Load preloaded cards
+      mobileCardsList = [
+        { front: "What is the core definition of Operations Management?", back: "The systematic direction and control of the processes that transform inputs into finished goods or services." },
+        { front: "What are the '4 Rights' of Operations Management?", back: "1. Right Quality\n2. Right Quantity\n3. Right Time\n4. Right Cost" },
+        { front: "List the '6 M\'s' of production resources.", back: "1. Man\n2. Machine\n3. Money\n4. Material\n5. Method\n6. Market" }
+      ];
+      mobileCardIdx = 0;
+      isMobileFlipped = false;
+      document.getElementById("cardsCountMobile").textContent = mobileCardsList.length;
+      renderCurrentMobileCard();
+    }
+
+    function flipMobileCard() {
+      const card = document.getElementById("mobile3DCard");
+      isMobileFlipped = !isMobileFlipped;
+      if (isMobileFlipped) card.classList.add("flipped");
+      else card.classList.remove("flipped");
+    }
+
+    function renderCurrentMobileCard() {
+      const card = document.getElementById("mobile3DCard");
+      if (card) card.classList.remove("flipped");
+      isMobileFlipped = false;
+
+      if (mobileCardsList.length === 0) return;
+      const item = mobileCardsList[mobileCardIdx];
+      document.getElementById("mobileCardCounter").textContent = `Card ${mobileCardIdx + 1} of ${mobileCardsList.length}`;
+      document.getElementById("mobileCardNumTag").textContent = `#${mobileCardIdx + 1}`;
+      document.getElementById("mobileCardNumTagBack").textContent = `#${mobileCardIdx + 1}`;
+      document.getElementById("mobileCardFrontText").textContent = item.front;
+      document.getElementById("mobileCardBackText").textContent = item.back;
+    }
+
+    function nextMobileCard() {
+      if (mobileCardsList.length === 0) return;
+      mobileCardIdx = (mobileCardIdx + 1) % mobileCardsList.length;
+      renderCurrentMobileCard();
+    }
+
+    function prevMobileCard() {
+      if (mobileCardsList.length === 0) return;
+      mobileCardIdx = (mobileCardIdx - 1 + mobileCardsList.length) % mobileCardsList.length;
+      renderCurrentMobileCard();
+    }
+
+    function shuffleMobileCards() {
+      for (let i = mobileCardsList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [mobileCardsList[i], mobileCardsList[j]] = [mobileCardsList[j], mobileCardsList[i]];
+      }
+      mobileCardIdx = 0;
+      renderCurrentMobileCard();
+    }
+
+    /* Tab 3: Slide Decks & Infographics */
+    function loadMobileSlideDecks() {
+      const container = document.getElementById("mobileAssetsContainer");
+      container.innerHTML = `
+        <div class="mobile-asset-card" onclick="window.open('New folder/The_Blueprint_to_the_Cloud.pdf', '_blank')">
+          <div style="height:120px; background:linear-gradient(135deg, rgba(179,80,43,0.15), rgba(27,54,93,0.1)); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;">
+            <i data-lucide="presentation" style="width:36px; height:36px; color:var(--accent-secondary);"></i>
+            <span style="font-size:0.75rem; font-weight:700; color:var(--accent-secondary);">TAP TO OPEN SLIDE DECK</span>
+          </div>
+          <div class="mobile-asset-info">
+            <span style="font-size:0.8rem; font-weight:700;">The_Blueprint_to_the_Cloud.pdf</span>
+            <span style="font-size:0.7rem; color:var(--ink-muted);">15.1 MB</span>
+          </div>
+        </div>
+
+        <div class="mobile-asset-card" onclick="window.open('New folder/Four_Pillars_of_E-Commerce_Models.png', '_blank')">
+          <img src="New folder/Four_Pillars_of_E-Commerce_Models.png" class="mobile-asset-img" alt="Infographic" />
+          <div class="mobile-asset-info">
+            <span style="font-size:0.8rem; font-weight:700;">Four_Pillars_of_E-Commerce_Models.png</span>
+            <span style="font-size:0.7rem; color:var(--ink-muted);">4.8 MB</span>
+          </div>
+        </div>
+      `;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* Tab 4: Tablet Notes (Read-Only) */
+    function loadMobileNotesPages() {
+      const container = document.getElementById("mobileNotesContainer");
+      container.innerHTML = `
+        <div style="text-align:center; padding:30px; font-size:0.82rem; color:var(--ink-muted); border:1px dashed var(--border-subtle); border-radius:10px;">
+          Handwritten pages from your graphics tablet on PC will be displayed here in high-res read-only view.
+        </div>
+      `;
+    }
+
+    /* Bottom Sheet Subject Picker */
+    function openSubjectSheet() {
+      document.getElementById("subjectSheet").classList.add("open");
+    }
+    function closeSubjectSheet() {
+      document.getElementById("subjectSheet").classList.remove("open");
+    }
+
+    function renderSubjectSheetList() {
+      const list = document.getElementById("subjectListSheet");
+      let html = "";
+      SUBJECTS.forEach(s => {
+        const isActive = s.id === currentSubjectId;
+        html += `
+          <div class="subject-item-btn ${isActive ? 'active' : ''}" onclick="selectSubjectFromSheet('${s.id}')">
+            <span>${s.icon} ${s.name}</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem;">${s.code}</span>
+          </div>
+        `;
+      });
+      list.innerHTML = html;
+    }
+
+    function selectSubjectFromSheet(id) {
+      closeSubjectSheet();
+      selectMobileWeek(id, 1);
+    }
+
+    /* Theme Switcher */
+    function cycleTheme() {
+      const themes = ["moderne", "night", "matcha"];
+      const idx = themes.indexOf(currentTheme);
+      currentTheme = themes[(idx + 1) % themes.length];
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      const icon = document.getElementById("themeIcon");
+      if (currentTheme === "night") icon.setAttribute("data-lucide", "sun");
+      else if (currentTheme === "matcha") icon.setAttribute("data-lucide", "leaf");
+      else icon.setAttribute("data-lucide", "moon");
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    document.addEventListener("DOMContentLoaded", initMobileApp);
+  </script>
+</body>
+</html>
