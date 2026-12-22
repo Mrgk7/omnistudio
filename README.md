@@ -10,9 +10,25 @@
 [![PWA Ready](https://img.shields.io/badge/PWA-Ready-5A0FC8)](manifest.json)
 [![Privacy First](https://img.shields.io/badge/Privacy-Local--First-10B981)](SECURITY.md)
 
+<br />
+
+<img src="docs/videos/omnistudio_readme_preview.gif" alt="OmniStudio — Local-First Study Workspace Preview" width="900" />
+
+*Local-First Study Workspace — Dual hubs. Offline PDFs. Zero deps.*
+
 </div>
 
 ---
+
+## Screenshots
+
+| OmniStudy 2.0 Workspace | Hub Studio (Dual View) |
+| :---: | :---: |
+| ![OmniStudy 2.0 Workspace](docs/screenshots/01-hero-studio2.png) | ![Hub Studio Dual View](docs/screenshots/04-hub-studio.png) |
+
+| Tablet Note Pad |
+| :---: |
+| ![Tablet Note Pad](docs/screenshots/10-tablet-notepad.png) |
 
 OmniStudio (OmniStudy Studio 2) is a lightweight, **local-first study suite** designed to unify interactive HTML study hubs, PDF documents, rich note editing, flashcards, tablet writing, and mobile access behind a zero-dependency Python server.
 
